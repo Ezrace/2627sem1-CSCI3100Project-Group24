@@ -1,0 +1,30 @@
+<h1><%= @item.title %></h1>
+
+<dl>
+  <dt>Category</dt>
+  <dd><%= @item.category %></dd>
+
+  <dt>Facility</dt>
+  <dd><%= @item.facility.name %></dd>
+
+  <dt>Location</dt>
+  <dd><%= @item.facility.location %></dd>
+
+  <dt>Date found</dt>
+  <dd><%= @item.found_at.strftime("%d %B %Y") %></dd>
+
+  <dt>Status</dt>
+  <dd><%= @item.status.humanize %></dd>
+
+  <dt>Description</dt>
+  <dd><%= @item.description %></dd>
+</dl>
+
+<% if @item.available? && !logged_in? %>
+  <p>
+    <%= link_to "Log in", login_path %>
+    to submit a claim.
+  </p>
+<% end %>
+
+<%= link_to "Back to all items", items_path %>
