@@ -1,0 +1,26 @@
+<h1>Login</h1>
+
+<p>CUHK Lost and Found — Course Demonstration</p>
+
+<%= form_with url: login_path,
+              method: :post,
+              local: true,
+              data: { turbo: false } do |form| %>
+
+  <div>
+    <%= form.label :email, "Email address" %>
+    <%= form.email_field :email, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :password, "Password" %>
+    <%= form.password_field :password, required: true %>
+  </div>
+
+  <div>
+    <%= form.submit "Log in" %>
+  </div>
+
+<% end %>
+
+<%= link_to "Back to homepage", root_path %>

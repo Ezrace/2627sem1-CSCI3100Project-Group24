@@ -1,0 +1,76 @@
+<h1>CUHK Lost and Found</h1>
+
+<p>Search for found items across campus facilities.</p>
+
+<%= form_with url: items_path, method: :get do |form| %>
+
+  <div>
+    <%= form.label :keyword, "Keyword" %>
+
+    <%= form.text_field :keyword,
+                        value: params[:keyword],
+                        placeholder: "Search items..." %>
+  </div>
+
+  <div>
+    <%= form.label :category, "Category" %>
+
+    <%= form.select :category,
+        options_for_select(
+          @categories,
+          params[:category]
+        ),
+        include_blank: "All categories" %>
+  </div>
+
+  <div>
+    <%= form.label :facility_id, "Facility" %>
+
+    <%= form.collection_select :facility_id,
+        @facilities, :id, :name,
+        selected: params[:facility_id].presence,
+        include_blank: "All facilities" %>
+  </div>
+
+  <%= form.submit "Search" %>
+
+  <%= link_to "Clear filters", items_path %>
+
+<% end %>
+
+<hr>
+
+<% if @items.any? %>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Category</th>
+        <th>Facility</th>
+        <th>Status</th>
+        <th>Details</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @items.each do |item| %>
+        <tr>
+          <td><%= item.title %></td>
+          <td><%= item.category %></td>
+          <td><%= item.facility.name %></td>
+          <td><%= item.status.humanize %></td>
+
+          <td>
+            <%= link_to "View details", item_path(item) %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+<% else %>
+
+  <p>No matching items were found.</p>
+
+<% end %>

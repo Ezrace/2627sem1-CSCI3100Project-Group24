@@ -24,6 +24,41 @@
   </head>
 
   <body>
+    <header>
+      <nav>
+        <%= link_to "CUHK Lost and Found", root_path %>
+
+        |
+
+        <% if logged_in? %>
+
+          <span>
+            <%= current_user.name %>
+            (<%= current_user.role.humanize %>)
+          </span>
+
+          <%= button_to "Logout",
+                        logout_path,
+                        method: :delete %>
+
+        <% else %>
+
+          <%= link_to "Login", login_path %>
+
+        <% end %>
+      </nav>
+    </header>
+    <% if flash[:notice].present? %>
+      <p class="notice">
+        <%= flash[:notice] %>
+      </p>
+    <% end %>
+
+    <% if flash[:alert].present? %>
+      <p class="alert">
+        <%= flash[:alert] %>
+      </p>
+    <% end %>
     <%= yield %>
   </body>
 </html>
