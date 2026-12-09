@@ -1,0 +1,67 @@
+<h1>Submit Ownership Claim</h1>
+
+<h2><%= @item.title %></h2>
+
+<p>
+  <strong>Facility:</strong>
+  <%= @item.facility.name %>
+</p>
+
+<p>
+  <strong>Category:</strong>
+  <%= @item.category %>
+</p>
+
+<p>
+  Provide information explaining why this item belongs to you.
+  Your contact details and evidence will not appear in the
+  public item listings.
+</p>
+
+<p>
+  This is a course demonstration.
+  Please use fictional contact details and evidence.
+</p>
+
+<% if @claim.errors.any? %>
+  <div class="alert">
+    <h3>Unable to submit claim</h3>
+
+    <ul>
+      <% @claim.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: @claim,
+              url: item_claims_path(@item),
+              method: :post,
+              local: true,
+              data: { turbo: false } do |form| %>
+
+  <div>
+    <%= form.label :contact_details, "Contact Details" %>
+
+    <%= form.text_field :contact_details,
+                        required: true,
+                        placeholder: "example@example.com" %>
+  </div>
+
+  <div>
+    <%= form.label :evidence, "Ownership Evidence" %>
+
+    <%= form.text_area :evidence,
+                       rows: 6,
+                       required: true,
+                       placeholder: "Describe identifying features of the item." %>
+  </div>
+
+  <div>
+    <%= form.submit "Submit Claim" %>
+  </div>
+
+<% end %>
+
+<%= link_to "Cancel", item_path(@item) %>

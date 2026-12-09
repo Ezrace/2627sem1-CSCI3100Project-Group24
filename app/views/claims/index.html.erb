@@ -1,0 +1,62 @@
+<h1>My Claims</h1>
+
+<p>
+  View the current status of your ownership claims.
+</p>
+
+<% if @claims.any? %>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Facility</th>
+        <th>Submitted On</th>
+        <th>Claim Status</th>
+        <th>Item Status</th>
+        <th>Details</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @claims.each do |claim| %>
+        <tr>
+          <td>
+            <%= link_to claim.item.title,
+                        item_path(claim.item) %>
+          </td>
+
+          <td>
+            <%= claim.item.facility.name %>
+          </td>
+
+          <td>
+            <%= claim.created_at.strftime("%d %B %Y") %>
+          </td>
+
+          <td>
+            <%= claim.status.humanize %>
+          </td>
+
+          <td>
+            <%= claim.item.status.humanize %>
+          </td>
+
+          <td>
+            <%= link_to "View Claim",
+                        claim_path(claim) %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+<% else %>
+
+  <p>You have not submitted any claims yet.</p>
+
+<% end %>
+
+<p>
+  <%= link_to "Browse Found Items", items_path %>
+</p>

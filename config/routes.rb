@@ -11,5 +11,9 @@ Rails.application.routes.draw do
          to: "sessions#destroy",
          as: :logout
 
-  resources :items, only: [:index, :show]
+  resources :items, only: [:index, :show] do
+    resources :claims, only: [:new, :create]
+  end
+
+  resources :claims, only: [:index, :show]
 end
