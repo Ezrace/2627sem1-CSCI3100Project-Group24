@@ -1,0 +1,69 @@
+<h1>Claim Details</h1>
+
+<p>
+  <strong>Item:</strong>
+  <%= link_to @claim.item.title,
+              item_path(@claim.item) %>
+</p>
+
+<p>
+  <strong>Facility:</strong>
+  <%= @claim.item.facility.name %>
+</p>
+
+<p>
+  <strong>Submitted On:</strong>
+  <%= @claim.created_at.strftime("%d %B %Y") %>
+</p>
+
+<p>
+  <strong>Claim Status:</strong>
+  <%= @claim.status.humanize %>
+</p>
+
+<p>
+  <strong>Item Status:</strong>
+  <%= @claim.item.status.humanize %>
+</p>
+
+<hr>
+
+<h2>Private Claim Information</h2>
+
+<p>
+  <strong>Contact Details:</strong>
+  <%= @claim.contact_details %>
+</p>
+
+<h3>Ownership Evidence</h3>
+
+<%= simple_format(@claim.evidence) %>
+
+<hr>
+
+<% if @claim.pending? %>
+
+  <p>
+    Your claim is waiting for review by facility staff.
+  </p>
+
+<% elsif @claim.approved? && @claim.item.collected? %>
+
+  <p>The item has been collected successfully.</p>
+
+<% elsif @claim.approved? %>
+
+  <p>
+    Your claim has been approved.
+    Please arrange collection with the facility.
+  </p>
+
+<% elsif @claim.rejected? %>
+
+  <p>Your ownership claim has been rejected.</p>
+
+<% end %>
+
+<p>
+  <%= link_to "Back to My Claims", claims_path %>
+</p>
