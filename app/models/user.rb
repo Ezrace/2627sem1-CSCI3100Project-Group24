@@ -45,4 +45,3 @@ class User < ApplicationRecord
     self.email = email.to_s.strip.downcase
   end
 end
-

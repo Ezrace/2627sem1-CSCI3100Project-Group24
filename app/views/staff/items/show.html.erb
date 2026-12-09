@@ -1,0 +1,27 @@
+<h1><%= @item.title %></h1>
+<p>Facility: <%= @facility&.name || "All Facilities (Admin)" %></p>
+
+<dl>
+  <dt>Category</dt>
+  <dd><%= @item.category %></dd>
+
+  <dt>Location</dt>
+  <dd><%= @item.found_location || "—" %></dd>
+
+  <dt>Date Found</dt>
+  <dd><%= @item.found_at.strftime("%d %B %Y") %></dd>
+
+  <dt>Status</dt>
+  <dd><span class="status-<%= @item.status %>"><%= @item.status.humanize %></span></dd>
+
+  <dt>Description</dt>
+  <dd><%= @item.description %></dd>
+
+  <% if @item.distinguishing_features.present? %>
+    <dt>Distinguishing Features (private)</dt>
+    <dd><%= @item.distinguishing_features %></dd>
+  <% end %>
+</dl>
+
+<%= link_to "Edit", edit_staff_item_path(@item) %>
+<%= link_to "Back to items", staff_items_path %>

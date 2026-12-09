@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_091810) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_033404) do
   create_table "audit_logs", force: :cascade do |t|
     t.integer "user_id", null: false
     t.integer "item_id", null: false
@@ -30,8 +30,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_091810) do
     t.string "status"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "reviewer_id"
+    t.datetime "reviewed_at"
     t.index ["item_id"], name: "index_claims_on_item_id"
     t.index ["item_id"], name: "unique_active_claim_per_item", unique: true, where: "status IN ('pending', 'approved')"
+    t.index ["reviewer_id"], name: "index_claims_on_reviewer_id"
     t.index ["user_id"], name: "index_claims_on_user_id"
   end
 
@@ -62,6 +65,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_091810) do
     t.integer "facility_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "found_location"
+    t.text "distinguishing_features"
     t.index ["facility_id"], name: "index_items_on_facility_id"
   end
 
@@ -81,6 +86,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_091810) do
   add_foreign_key "audit_logs", "users"
   add_foreign_key "claims", "items"
   add_foreign_key "claims", "users"
+  add_foreign_key "claims", "users", column: "reviewer_id"
   add_foreign_key "collection_records", "claims"
   add_foreign_key "items", "facilities"
   add_foreign_key "users", "facilities"

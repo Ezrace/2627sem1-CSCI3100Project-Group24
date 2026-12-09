@@ -1,0 +1,56 @@
+<h1>Edit Item</h1>
+<p>Facility: <%= @facility&.name || "All Facilities (Admin)" %></p>
+
+<%= form_with model: [:staff, @item], local: true do |form| %>
+  <% if @item.errors.any? %>
+    <div class="alert">
+      <h2><%= pluralize(@item.errors.count, "error") %> prohibited this item from being saved:</h2>
+      <ul>
+        <% @item.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :title, "Item Title" %>
+    <%= form.text_field :title, required: true, value: @item.title %>
+  </div>
+
+  <div>
+    <%= form.label :description, "Description" %>
+    <%= form.text_area :description, required: true, rows: 4 do %>
+      <%= @item.description %>
+    <% end %>
+  </div>
+
+  <div>
+    <%= form.label :category, "Category" %>
+    <%= form.text_field :category, required: true, value: @item.category %>
+  </div>
+
+  <div>
+    <%= form.label :found_at, "Date Found" %>
+    <%= form.text_field :found_at, type: "datetime-local", required: true, value: @item.found_at&.strftime("%Y-%m-%dT%H:%M") %>
+  </div>
+
+  <div>
+    <%= form.label :found_location, "Location Within Facility" %>
+    <%= form.text_field :found_location, value: @item.found_location %>
+  </div>
+
+  <div>
+    <%= form.label :distinguishing_features, "Distinguishing Features (private)" %>
+    <%= form.text_area :distinguishing_features, rows: 3 do %>
+      <%= @item.distinguishing_features %>
+    <% end %>
+  </div>
+
+  <div>
+    <p>Current status: <strong><%= @item.status.humanize %></strong></p>
+    <%= form.submit "Update Item" %>
+  </div>
+
+  <%= link_to "Back", staff_items_path %>
+<% end %>

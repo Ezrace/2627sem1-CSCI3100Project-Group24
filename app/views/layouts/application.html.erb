@@ -37,6 +37,13 @@
             (<%= current_user.role.humanize %>)
           </span>
 
+          <% if current_user.staff? || current_user.admin? %>
+            |
+            <%= link_to "Staff Dashboard", staff_root_path %>
+            <%= link_to "Manage Items", staff_items_path %>
+            <%= link_to "Review Claims", staff_claims_path %>
+          <% end %>
+
           <%= button_to "Logout",
                         logout_path,
                         method: :delete %>

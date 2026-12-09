@@ -1,0 +1,65 @@
+<h1>Add New Item</h1>
+
+<%= form_with model: [:staff, @item], local: true do |form| %>
+  <% if current_user.admin? %>
+    <div>
+      <%= form.label :facility_id, "Select Facility" %>
+      <%= form.collection_select :facility_id,
+          @facilities, :id, :name,
+          include_blank: "Choose a facility" %>
+    </div>
+  <% else %>
+    <div>
+      <%= label_tag :facility_id, "Facility" %>
+      <p class="facility-display"><%= @facility&.name %></p>
+      <%= form.hidden_field :facility_id, value: @facility&.id %>
+    </div>
+  <% end %>
+
+  <% if @item.errors.any? %>
+    <div class="alert">
+      <h2><%= pluralize(@item.errors.count, "error") %> prohibited this item from being saved:</h2>
+      <ul>
+        <% @item.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :title, "Item Title" %>
+    <%= form.text_field :title, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :description, "Description" %>
+    <%= form.text_area :description, required: true, rows: 4 %>
+  </div>
+
+  <div>
+    <%= form.label :category, "Category" %>
+    <%= form.text_field :category, required: true, placeholder: "e.g. Electronics, Documents, Clothing" %>
+  </div>
+
+  <div>
+    <%= form.label :found_at, "Date Found" %>
+    <%= form.text_field :found_at, type: "datetime-local", required: true %>
+  </div>
+
+  <div>
+    <%= form.label :found_location, "Location Within Facility" %>
+    <%= form.text_field :found_location, placeholder: "e.g. Library - 3rd floor reading room" %>
+  </div>
+
+  <div>
+    <%= form.label :distinguishing_features, "Distinguishing Features (private)" %>
+    <%= form.text_area :distinguishing_features, rows: 3, placeholder: "Serial numbers, engravings, unique marks — visible only to staff" %>
+  </div>
+
+  <div>
+    <%= form.submit "Create Item" %>
+  </div>
+
+  <%= link_to "Back", staff_items_path %>
+<% end %>

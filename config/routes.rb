@@ -11,5 +11,22 @@ Rails.application.routes.draw do
          to: "sessions#destroy",
          as: :logout
 
-  resources :items, only: [:index, :show]
+  get "/register", to: "users#new", as: :register
+  post "/register", to: "users#create"
+
+  resources :items, only: [ :index, :show ]
+
+  namespace :staff do
+    root "dashboard#index"
+    resources :items, only: [ :index, :show, :new, :create, :edit, :update, :destroy ]
+    resources :claims, only: [ :index, :show, :update ]
+    resources :collections, only: [ :create ]
+  end
+
+  namespace :admin do
+    root "dashboard#index"
+    resources :users, only: [ :index, :edit, :update ]
+    resources :facilities, only: [ :index, :new, :create, :edit, :update, :destroy ]
+    resources :audit_logs, only: [ :index ]
+  end
 end

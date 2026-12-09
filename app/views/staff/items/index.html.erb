@@ -1,0 +1,65 @@
+<h1>Manage Items</h1>
+<p>Facility: <%= @facility&.name || "All Facilities (Admin)" %></p>
+
+<%= link_to "Add New Item", new_staff_item_path, class: "button" %>
+
+<%= form_with url: staff_items_path, method: :get, local: true do |form| %>
+  <div>
+    <%= form.label :keyword, "Keyword" %>
+    <%= form.text_field :keyword, value: params[:keyword], placeholder: "Search items..." %>
+  </div>
+
+  <div>
+    <%= form.label :status, "Status" %>
+    <%= form.select :status,
+        options_for_select(
+          [["Available", "available"], ["Claim Pending", "claim_pending"], ["Collected", "collected"]],
+          params[:status]
+        ),
+        include_blank: "All statuses" %>
+  </div>
+
+  <%= form.submit "Search" %>
+  <%= link_to "Clear filters", staff_items_path %>
+<% end %>
+
+<hr>
+
+<% if @items.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Found At</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @items.each do |item| %>
+        <tr>
+          <td>
+            <%= item.title %>
+            <% if params[:keyword].present? %>
+              <br>
+              <small class="match-hint">
+                <%= search_match_snippet(item, params[:keyword]) %>
+              </small>
+            <% end %>
+          </td>
+          <td><%= item.category %></td>
+          <td><%= item.found_at.strftime("%d %b %Y") %></td>
+          <td><span class="status-<%= item.status %>"><%= item.status.humanize %></span></td>
+          <td class="actions-cell">
+            <%= link_to "View", staff_item_path(item), class: "btn btn-view" %>
+            <%= link_to "Edit", edit_staff_item_path(item), class: "btn btn-edit" %>
+            <%= button_to "Delete", staff_item_path(item), method: :delete, form: { data: { turbo_confirm: "Are you sure?" } }, class: "btn btn-delete" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No items found for your facility.</p>
+<% end %>

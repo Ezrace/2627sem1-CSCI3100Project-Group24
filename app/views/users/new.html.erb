@@ -1,0 +1,50 @@
+<h1><%= @user.admin? || @user.staff? ? "Create Staff Account" : "Create Account" %></h1>
+
+<%= form_with url: register_path, method: :post, local: true do |form| %>
+  <% if @user.errors.any? %>
+    <div class="alert">
+      <h2><%= pluralize(@user.errors.count, "error") %> prohibited this account from being created:</h2>
+      <ul>
+        <% @user.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, "Full Name" %>
+    <%= form.text_field :name, value: @user.name, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :email, "Email Address" %>
+    <%= form.email_field :email, value: @user.email, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :password, "Password" %>
+    <%= form.password_field :password, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :password_confirmation, "Confirm Password" %>
+    <%= form.password_field :password_confirmation, required: true %>
+  </div>
+
+  <% if @user.admin? || @user.staff? %>
+    <div>
+      <%= form.label :facility_id, "Facility" %>
+      <%= form.collection_select :facility_id,
+          @facilities, :id, :name,
+          include_blank: "Select a facility" %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.submit "Create Account" %>
+  </div>
+
+<% end %>
+
+<%= link_to "Back to login", login_path %>

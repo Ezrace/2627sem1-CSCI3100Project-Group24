@@ -35,11 +35,12 @@ class Item < ApplicationRecord
     results = all
 
     if keyword.present?
-      pattern = "%#{sanitize_sql_like(keyword.strip.downcase, "!")}%"
+      sanitized = sanitize_sql_like(keyword.strip.downcase)
+      pattern = "%#{sanitized}%"
 
       results = results.where(
-        "LOWER(items.title) LIKE :pattern ESCAPE '!' OR " \
-        "LOWER(items.description) LIKE :pattern ESCAPE '!'",
+        "LOWER(items.title) LIKE :pattern OR " \
+        "LOWER(items.description) LIKE :pattern",
         pattern: pattern
       )
     end

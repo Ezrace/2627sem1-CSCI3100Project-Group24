@@ -1,0 +1,62 @@
+<h1>Claim Review</h1>
+<p>Facility: <%= @facility.name %></p>
+
+<h2>Item</h2>
+<dl>
+  <dt>Title</dt>
+  <dd><%= @claim.item.title %></dd>
+
+  <dt>Category</dt>
+  <dd><%= @claim.item.category %></dd>
+
+  <dt>Location</dt>
+  <dd><%= @claim.item.found_location || "—" %></dd>
+
+  <dt>Date Found</dt>
+  <dd><%= @claim.item.found_at.strftime("%d %B %Y") %></dd>
+
+  <dt>Description</dt>
+  <dd><%= @claim.item.description %></dd>
+
+  <% if @claim.item.distinguishing_features.present? %>
+    <dt>Distinguishing Features (private)</dt>
+    <dd><%= @claim.item.distinguishing_features %></dd>
+  <% end %>
+</dl>
+
+<h2>Claim Details</h2>
+<dl>
+  <dt>Claimant</dt>
+  <dd><%= @claim.user.name %> (<%= @claim.user.email %>)</dd>
+
+  <dt>Contact Details</dt>
+  <dd><%= @claim.contact_details %></dd>
+
+  <dt>Ownership Evidence</dt>
+  <dd><%= @claim.evidence %></dd>
+
+  <dt>Status</dt>
+  <dd><span class="status-<%= @claim.status %>"><%= @claim.status.humanize %></span></dd>
+
+  <dt>Submitted</dt>
+  <dd><%= @claim.created_at.strftime("%d %B %Y, %H:%M") %></dd>
+</dl>
+
+<h2>Decision</h2>
+
+<% if @claim.pending? %>
+  <%= form_with url: staff_claim_path(@claim), method: :patch, local: true do |form| %>
+    <div>
+      <%= form.submit "Approve", name: "claim_action", value: "approve", class: "button" %>
+      <%= form.submit "Reject", name: "claim_action", value: "reject", class: "button" %>
+    </div>
+  <% end %>
+<% elsif @claim.approved? && !@claim.collection_record %>
+  <%= form_with url: staff_collections_path(claim_id: @claim.id), method: :post, local: true do |form| %>
+    <div>
+      <%= form.submit "Record Collection", class: "button" %>
+    </div>
+  <% end %>
+<% end %>
+
+<%= link_to "Back to claims", staff_claims_path %>
