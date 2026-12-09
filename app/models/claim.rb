@@ -3,6 +3,7 @@ class Claim < ApplicationRecord
 
   belongs_to :item
   belongs_to :user
+  belongs_to :reviewer, class_name: "User", optional: true
 
   has_one :collection_record,
           dependent: :restrict_with_error

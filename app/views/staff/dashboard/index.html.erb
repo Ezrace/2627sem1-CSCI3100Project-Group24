@@ -1,0 +1,49 @@
+<h1>Staff Dashboard</h1>
+<p>Facility: <%= @facility&.name %></p>
+
+<div class="stats">
+  <div class="stat-card">
+    <h3>Available Items</h3>
+    <p><%= @available_items %></p>
+  </div>
+
+  <div class="stat-card">
+    <h3>Pending Claims</h3>
+    <p><%= @pending_claims %></p>
+  </div>
+
+  <div class="stat-card">
+    <h3>Collected (Last 30 Days)</h3>
+    <p><%= @collected_this_month %></p>
+  </div>
+</div>
+
+<h2>Recent Activity</h2>
+
+<% if @recent_activity.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Time</th>
+        <th>Action</th>
+        <th>Item</th>
+        <th>Staff</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @recent_activity.each do |log| %>
+        <tr>
+          <td><%= log.created_at.strftime("%d %b %Y, %H:%M") %></td>
+          <td><%= log.action.humanize %></td>
+          <td><%= log.item.title %></td>
+          <td><%= log.user.name %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No recent activity.</p>
+<% end %>
+
+<%= link_to "Manage Items", staff_items_path %>
+<%= link_to "Review Claims", staff_claims_path %>

@@ -1,0 +1,50 @@
+<h1>Review Claims</h1>
+<p>Facility: <%= @facility&.name || "All Facilities (Admin)" %></p>
+
+<%= form_with url: staff_claims_path, method: :get, local: true do |form| %>
+  <div>
+    <%= form.label :status, "Status" %>
+    <%= form.select :status,
+        options_for_select(
+          [["Pending", "pending"], ["Approved", "approved"], ["Rejected", "rejected"]],
+          params[:status]
+        ),
+        include_blank: "All statuses" %>
+  </div>
+
+  <%= form.submit "Filter" %>
+  <%= link_to "Clear filters", staff_claims_path %>
+<% end %>
+
+<hr>
+
+<% if @claims.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Claimant</th>
+        <th>Contact</th>
+        <th>Status</th>
+        <th>Submitted</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @claims.each do |claim| %>
+        <tr>
+          <td><%= claim.item.title %></td>
+          <td><%= claim.user.name %></td>
+          <td><%= claim.contact_details %></td>
+          <td><span class="status-<%= claim.status %>"><%= claim.status.humanize %></span></td>
+          <td><%= claim.created_at.strftime("%d %b %Y") %></td>
+          <td>
+            <%= link_to "Review", staff_claim_path(claim) %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No claims to review.</p>
+<% end %>

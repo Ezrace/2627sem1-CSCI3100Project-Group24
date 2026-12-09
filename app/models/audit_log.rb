@@ -1,6 +1,8 @@
 class AuditLog < ApplicationRecord
   ACTIONS = %w[
     item_created
+    item_updated
+    item_destroyed
     claim_submitted
     claim_approved
     claim_rejected
