@@ -1,36 +1,66 @@
 <!DOCTYPE html>
+
 <html>
   <head>
-    <title><%= content_for(:title) || "Lost Nfound" %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Lost Nfound">
-    <meta name="mobile-web-app-capable" content="yes">
+    <title>
+      <%= content_for(:title) || "CUHK Lost and Found" %>
+    </title>
+
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1">
+
+    <meta name="apple-mobile-web-app-capable"
+          content="yes">
+
+    <meta name="application-name"
+          content="Lost Nfound">
+
+    <meta name="mobile-web-app-capable"
+          content="yes">
+
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
     <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+    <link rel="icon"
+          href="/icon.png"
+          type="image/png">
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+    <link rel="icon"
+          href="/icon.svg"
+          type="image/svg+xml">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <link rel="apple-touch-icon"
+          href="/icon.png">
+
+    <%= stylesheet_link_tag :app,
+                            "data-turbo-track": "reload" %>
+
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
     <header>
       <nav>
+
         <%= link_to "CUHK Lost and Found", root_path %>
 
         |
 
+        <%= link_to "Browse Items", items_path %>
+
+        |
+
         <% if logged_in? %>
+
+          <% if current_user.claimant? %>
+
+            <%= link_to "My Claims", claims_path %>
+
+            |
+
+          <% end %>
 
           <span>
             <%= current_user.name %>
@@ -53,8 +83,10 @@
           <%= link_to "Login", login_path %>
 
         <% end %>
+
       </nav>
     </header>
+
     <% if flash[:notice].present? %>
       <p class="notice">
         <%= flash[:notice] %>
@@ -66,6 +98,17 @@
         <%= flash[:alert] %>
       </p>
     <% end %>
-    <%= yield %>
+
+    <main>
+      <%= yield %>
+    </main>
+
+    <footer>
+      <hr>
+      <p>
+        CSCI3100 Group 24 — Course Demonstration.
+        This is not an official CUHK service.
+      </p>
+    </footer>
   </body>
 </html>

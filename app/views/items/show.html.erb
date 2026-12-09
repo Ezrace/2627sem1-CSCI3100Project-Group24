@@ -20,11 +20,36 @@
   <dd><%= @item.description %></dd>
 </dl>
 
-<% if @item.available? && !logged_in? %>
+<hr>
+
+<% if @item.available? %>
+
+  <% if !logged_in? %>
+
+    <p>
+      <%= link_to "Log in", login_path %>
+      to submit a claim.
+    </p>
+
+  <% elsif current_user.claimant? %>
+
+    <%= link_to "Submit Claim",
+                new_item_claim_path(@item) %>
+
+  <% end %>
+
+<% elsif @item.claim_pending? %>
+
   <p>
-    <%= link_to "Log in", login_path %>
-    to submit a claim.
+    This item already has an active ownership claim.
   </p>
+
+<% elsif @item.collected? %>
+
+  <p>This item has already been collected.</p>
+
 <% end %>
 
-<%= link_to "Back to all items", items_path %>
+<p>
+  <%= link_to "Back to all items", items_path %>
+</p>
