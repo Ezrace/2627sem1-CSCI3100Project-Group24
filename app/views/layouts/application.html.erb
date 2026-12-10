@@ -68,8 +68,9 @@
           </span>
 
           <%= button_to "Logout",
-                        logout_path,
-                        method: :delete %>
+              logout_path,
+              method: :delete,
+              form: { data: { turbo: false } } %>
 
         <% else %>
 
