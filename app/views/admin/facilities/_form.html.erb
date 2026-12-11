@@ -1,0 +1,6 @@
+<%= form_with model: [:admin, @facility] do |f| %>
+  <%= render "admin/errors", record: @facility %>
+  <p><%= f.label :name %> <%= f.text_field :name, required: true %></p>
+  <p><%= f.label :location %> <%= f.text_field :location, required: true %></p>
+  <%= f.submit "Save facility" %>
+<% end %>

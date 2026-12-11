@@ -59,16 +59,22 @@ Given("an approved claim exists for {string}") do |title|
   create_existing_claim(title, "approved")
 end
 
-When("I approve the claim for {string}") do |_title|
-  pending "Implement the staff claim-review page and its Approve action."
+When("I approve the claim for {string}") do |title|
+  expect(@claim.item.title).to eq(title)
+  visit staff_claim_path(@claim)
+  click_button "Approve"
 end
 
-When("I reject the claim for {string}") do |_title|
-  pending "Implement the staff claim-review page and its Reject action."
+When("I reject the claim for {string}") do |title|
+  expect(@claim.item.title).to eq(title)
+  visit staff_claim_path(@claim)
+  click_button "Reject"
 end
 
-When("I confirm collection of {string}") do |_title|
-  pending "Implement the staff collection form and its confirmation action."
+When("I confirm collection of {string}") do |title|
+  expect(@claim.item.title).to eq(title)
+  visit staff_claim_path(@claim)
+  click_button "Record Collection"
 end
 
 Then("the claim should have status {string}") do |status|

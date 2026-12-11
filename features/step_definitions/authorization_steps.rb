@@ -1,17 +1,17 @@
 When("I visit the staff items page") do
-  pending "Connect this step to the staff item index route once it exists."
+  visit staff_items_path
 end
 
 When("I visit the new found item page") do
-  pending "Connect this step to the staff new-item route once it exists."
+  visit new_staff_item_path
 end
 
-When("I attempt to edit {string}") do |_title|
-  pending "Visit the staff edit route for the named item once it exists."
+When("I attempt to edit {string}") do |title|
+  visit edit_staff_item_path(test_item(title))
 end
 
 When("I visit the administrator users page") do
-  pending "Connect this step to the administrator users route once it exists."
+  visit admin_users_path
 end
 
 Then("I should be redirected to the login page") do
@@ -20,5 +20,6 @@ Then("I should be redirected to the login page") do
 end
 
 Then("I should be denied access") do
-  expect(page).to have_text("Access denied.")
+  expect(page).to have_current_path(root_path)
+  expect(page).to have_text(/Access denied|only manage records from your own facility/i)
 end

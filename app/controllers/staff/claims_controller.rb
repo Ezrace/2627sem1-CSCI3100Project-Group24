@@ -16,8 +16,6 @@ class Staff::ClaimsController < ApplicationController
 
     if params[:status].present?
       @claims = @claims.where(status: params[:status])
-    else
-      @claims = @claims.where(status: "pending")
     end
   end
 
@@ -30,11 +28,11 @@ class Staff::ClaimsController < ApplicationController
 
     ActiveRecord::Base.transaction do
       # Reload with lock to prevent concurrent modifications
-      @claim.reload
+      @claim.lock!
       item = @claim.item.lock!
 
       if params[:claim_action] == "approve"
-        unless item.available?
+        unless item.claim_pending? || item.available?
           redirect_to staff_claims_path,
                       alert: "Item is no longer available for claiming."
           return
@@ -66,7 +64,7 @@ class Staff::ClaimsController < ApplicationController
         end
 
         @claim.update!(status: "rejected", reviewer: current_user, reviewed_at: Time.current)
-        item.update!(status: "available")
+        item.update!(status: "available") unless item.collected?
 
         AuditLog.create!(
           user: current_user,

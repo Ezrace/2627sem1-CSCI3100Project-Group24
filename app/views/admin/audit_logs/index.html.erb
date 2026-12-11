@@ -1,0 +1,8 @@
+<h1>Audit logs</h1>
+<% if @logs.empty? %><p>No activity recorded.</p><% end %>
+<ul>
+  <% @logs.each do |log| %>
+    <li><%= l(log.created_at, format: :short) %> · <%= log.user.name %> ·
+      <%= log.item.title %> · <%= log.action.humanize %> · <%= log.details %></li>
+  <% end %>
+</ul>

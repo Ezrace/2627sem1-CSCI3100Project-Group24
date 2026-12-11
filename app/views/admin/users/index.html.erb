@@ -1,0 +1,9 @@
+<h1>Manage users</h1>
+<%= link_to "Create account", new_admin_user_path %>
+<ul>
+  <% @users.each do |user| %>
+    <li><%= user.email %> · <%= user.role %> · <%= user.facility&.name %>
+      <%= link_to "Edit #{user.name}", edit_admin_user_path(user) %>
+    </li>
+  <% end %>
+</ul>

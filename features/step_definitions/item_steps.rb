@@ -23,6 +23,10 @@ Then("{string} should belong to {string}") do |title, facility_name|
   expect(test_item(title).facility.name).to eq(facility_name)
 end
 
-When("I register a found item named {string}") do |_title|
-  pending "Implement the staff found-item form, then submit it through Capybara."
+When("I register a found item named {string}") do |title|
+  fill_in "Item Title", with: title
+  fill_in "Description", with: "Handed in at the library desk."
+  fill_in "Category", with: "Electronics"
+  fill_in "Date Found", with: "2026-12-01T12:00"
+  click_button "Create Item"
 end

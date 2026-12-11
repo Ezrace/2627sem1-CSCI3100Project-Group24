@@ -1,0 +1,11 @@
+<h1>Manage facilities</h1>
+<%= link_to "Create facility", new_admin_facility_path %>
+<ul>
+  <% @facilities.each do |facility| %>
+    <li><%= facility.name %> · <%= facility.location %>
+      <%= link_to "Edit", edit_admin_facility_path(facility) %>
+      <%= button_to "Remove", admin_facility_path(facility), method: :delete,
+                    form: { data: { turbo_confirm: "Remove this facility?" } } %>
+    </li>
+  <% end %>
+</ul>
