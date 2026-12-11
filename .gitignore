@@ -32,3 +32,9 @@
 
 # Ignore key files for decrypting credentials and more.
 /config/*.key
+
+# Generated test coverage reports
+/coverage/
+
+# Cucumber rerun output
+/rerun.txt
