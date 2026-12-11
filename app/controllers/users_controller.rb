@@ -12,6 +12,8 @@ class UsersController < ApplicationController
 
   def create
     @user = User.new(user_params)
+    @user.role = "claimant"
+    @user.facility_id = nil
 
     if @user.staff? || @user.admin?
       require_admin
@@ -30,6 +32,6 @@ class UsersController < ApplicationController
   private
 
   def user_params
-    params.require(:user).permit(:name, :email, :password, :password_confirmation, :role, :facility_id)
+    params.require(:user).permit(:name, :email, :password, :password_confirmation)
   end
 end

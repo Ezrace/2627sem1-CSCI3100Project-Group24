@@ -27,10 +27,10 @@ World(LostAndFoundSteps)
 
 Given("the demonstration accounts exist") do
   accounts = [
-    ["Demo Claimant", "claimant@example.com", "claimant", nil],
-    ["Library Staff", "library.staff@example.com", "staff", "University Library"],
-    ["Sports Staff", "sports.staff@example.com", "staff", "Sports Centre"],
-    ["Demo Admin", "admin@example.com", "admin", nil]
+    [ "Demo Claimant", "claimant@example.com", "claimant", nil ],
+    [ "Library Staff", "library.staff@example.com", "staff", "University Library" ],
+    [ "Sports Staff", "sports.staff@example.com", "staff", "Sports Centre" ],
+    [ "Demo Admin", "admin@example.com", "admin", nil ]
   ]
 
   accounts.each do |name, email, role, facility_name|
@@ -46,9 +46,9 @@ end
 
 Given("the lost and found system contains sample items") do
   items = [
-    ["Black Wireless Earbuds", "Electronics", "University Library"],
-    ["Blue Umbrella", "Accessories", "University Library"],
-    ["Sports Jacket", "Clothing", "Sports Centre"]
+    [ "Black Wireless Earbuds", "Electronics", "University Library" ],
+    [ "Blue Umbrella", "Accessories", "University Library" ],
+    [ "Sports Jacket", "Clothing", "Sports Centre" ]
   ]
 
   items.each do |title, category, facility_name|
