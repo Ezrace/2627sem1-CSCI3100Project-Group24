@@ -549,8 +549,8 @@ The project is undergoing final integration and verification.
 
 | Member | Student ID | Main Contributions |
 |---|---|---|
-| Li Shun To | [1155234617 | Project Foundation, Authentication and item search, Claimant Functionality |
-| [Member 2] | [Student ID] | [Actual contributions] |
+| Li Shun To | 1155234617 | Project Foundation, Authentication and item search, Claimant Functionality |
+| Choy Tsz Yeung | 1155235206 | Manage Github Repository, Implement Staff and Admin Functionality |
 
 
 Individual contributions should be documented according to the actual implementation work, Git history, testing activities and project documentation.
