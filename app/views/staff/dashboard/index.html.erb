@@ -1,21 +1,65 @@
 <h1>Staff Dashboard</h1>
 <p>Facility: <%= @facility&.name %></p>
 
+<% if @pending_claims_count.positive? %>
+  <div class="notification-banner">
+    <h2>⚠️ <%= pluralize(@pending_claims_count, "New claim") %> awaiting review</h2>
+    <table class="notification-table">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Claimant</th>
+          <th>Submitted</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @pending_claims.first(5).each do |claim| %>
+          <tr>
+            <td><%= claim.item.title %></td>
+            <td><%= claim.user.name %> (<%= claim.user.email %>)</td>
+            <td><%= claim.created_at.strftime("%d %b %Y, %H:%M") %></td>
+            <td>
+              <%= link_to "Review", staff_claim_path(claim), class: "btn btn-primary" %>
+            </td>
+          </tr>
+        <% end %>
+        <% if @pending_claims_count > 5 %>
+          <tr>
+            <td colspan="4" style="text-align: center;">
+              <%= link_to "View all #{@pending_claims_count} pending claims", staff_claims_path, class: "btn btn-secondary" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>
+
 <div class="stats">
   <div class="stat-card">
     <h3>Available Items</h3>
     <p><%= @available_items %></p>
   </div>
 
-  <div class="stat-card">
+  <div class="stat-card <%= 'pending' if @pending_claims_count.positive? %>">
     <h3>Pending Claims</h3>
-    <p><%= @pending_claims %></p>
+    <p><%= @pending_claims_count %></p>
   </div>
 
   <div class="stat-card">
     <h3>Collected (Last 30 Days)</h3>
     <p><%= @collected_this_month %></p>
   </div>
+</div>
+
+<h2>Quick Actions</h2>
+<div class="quick-actions">
+  <%= link_to "Manage Items", staff_items_path, class: "btn btn-primary" %>
+  <%= link_to "Review Claims", staff_claims_path, class: "btn btn-primary" %>
+  <%= link_to "Manage Users", admin_users_path, class: "btn btn-primary" %>
+  <%= link_to "Manage Facilities", admin_facilities_path, class: "btn btn-primary" %>
+  <%= link_to "Audit Logs", admin_audit_logs_path, class: "btn btn-primary" %>
 </div>
 
 <h2>Recent Activity</h2>

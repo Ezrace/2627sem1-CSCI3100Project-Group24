@@ -1,0 +1,36 @@
+<h1>Audit Logs</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Time</th>
+      <th>Action</th>
+      <th>User</th>
+      <th>Item</th>
+      <th>Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @logs.each do |log| %>
+      <tr>
+        <td><%= log.created_at.strftime("%d %b %Y, %H:%M") %></td>
+        <td><%= log.action.humanize %></td>
+        <td><%= log.user&.name || "—" %></td>
+        <td><%= log.item&.title || "—" %></td>
+        <td><%= log.details || "—" %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<% if @total_pages > 1 %>
+  <div class="pagination">
+    <% if @current_page > 1 %>
+      <%= link_to "Previous", admin_audit_logs_path(page: @current_page - 1), class: "button" %>
+    <% end %>
+    <span>Page <%= @current_page %> of <%= @total_pages %></span>
+    <% if @current_page < @total_pages %>
+      <%= link_to "Next", admin_audit_logs_path(page: @current_page + 1), class: "button" %>
+    <% end %>
+  </div>
+<% end %>

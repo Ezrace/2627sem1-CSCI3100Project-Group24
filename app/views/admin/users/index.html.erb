@@ -1,0 +1,87 @@
+<h1>Manage Users</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Facility</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @users.each do |user| %>
+      <tr>
+        <td><%= user.name %></td>
+        <td><%= user.email %></td>
+        <td><%= user.role.humanize %></td>
+        <td><%= user.facility&.name || "—" %></td>
+        <td class="actions-cell">
+          <%= link_to "Edit", edit_admin_user_path(user), class: "btn btn-edit" %>
+          <%= button_to "Delete", admin_user_path(user),
+                        method: :delete,
+                        class: "btn btn-delete",
+                        data: { turbo_confirm: "Are you sure you want to delete this user?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<h2>Add New User</h2>
+
+<%= form_with model: [:admin, @user], local: true do |form| %>
+  <% if @user.errors.any? %>
+    <div class="alert">
+      <h2><%= pluralize(@user.errors.count, "error") %> prohibited this user from being saved:</h2>
+      <ul>
+        <% @user.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, "Full Name" %>
+    <%= form.text_field :name, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :email, "Email Address" %>
+    <%= form.email_field :email, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :password, "Password" %>
+    <%= form.password_field :password, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :password_confirmation, "Confirm Password" %>
+    <%= form.password_field :password_confirmation, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :role, "Role" %>
+    <%= form.select :role,
+        options_for_select(
+          [["Claimant", "claimant"], ["Staff", "staff"], ["Admin", "admin"]],
+          @user.role
+        ),
+        required: true %>
+  </div>
+
+  <div>
+    <%= form.label :facility_id, "Facility" %>
+    <%= form.collection_select :facility_id,
+        Facility.all.order(:name), :id, :name,
+        include_blank: "No facility" %>
+    <p class="facility-hint">Required for staff members.</p>
+  </div>
+
+  <div>
+    <%= form.submit "Create User", class: "button" %>
+  </div>
+<% end %>

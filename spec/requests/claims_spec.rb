@@ -2,10 +2,9 @@ require "rails_helper"
 
 RSpec.describe "Claims", type: :request do
   let!(:facility) do
-    Facility.create!(
-      name: "Test Library",
-      location: "Test Campus"
-    )
+    Facility.find_or_create_by!(name: "Test Library") do |f|
+      f.location = "Test Campus"
+    end
   end
 
   let!(:claimant) do
@@ -33,7 +32,7 @@ RSpec.describe "Claims", type: :request do
       description: "Found in the library",
       category: "Electronics",
       found_at: Time.current,
-      facility: facility
+      facility_id: facility.id
     )
   end
 
