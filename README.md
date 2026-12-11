@@ -1,7 +1,7 @@
 # CUHK Lost and Found System
 
 **CSCI3100 Software Engineering — Group 24**
-[![CI](https://github.com/Ezrace/2627sem1-CSCI3100Project-Group24/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ezrace/2627sem1-CSCI3100Project-Group24/actions/workflows/ci.yml)
+(https://two627sem1-csci3100project-group24.onrender.com/)
 A web-based lost and found management system developed using Ruby on Rails to streamline the reporting, searching, claiming and collection of lost property across university facilities.
 
 > **Disclaimer:** This application is developed for the CSCI3100 Software Engineering course. It is a demonstration system and is not an official service of The Chinese University of Hong Kong. All demonstration accounts and records are fictional.
@@ -573,8 +573,8 @@ The Cucumber acceptance scenarios cover the following user stories:
 
 GitHub Actions is used to automate testing and software quality checks. The workflow configuration is located at `.github/workflows/ci.yml`.
 
-- [Final CI run](https://github.com/Ezrace/2627sem1-CSCI3100Project-Group24/actions/runs/48797277752)
-- [Tested source code](https://github.com/Ezrace/2627sem1-CSCI3100Project-Group24/tree/a3848020ee7b6a3155c067e1e539636a78f4ddef)
+- [Final CI run](https://github.com/Ezrace/2627sem1-CSCI3100Project-Group24/actions/runs/48810252653)
+- [Tested source code](https://github.com/Ezrace/2627sem1-CSCI3100Project-Group24/tree/23e41bccf35e7256ad1d9d1c012b3334d516bf7f)
 
 The CI workflow provides reproducible evidence of automated testing and software quality checks.
 
