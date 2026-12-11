@@ -1,0 +1,12 @@
+<%= form_with model: [:admin, @user] do |f| %>
+  <%= render "admin/errors", record: @user %>
+  <p><%= f.label :name %> <%= f.text_field :name, required: true %></p>
+  <p><%= f.label :email %> <%= f.email_field :email, required: true %></p>
+  <% if @user.new_record? %>
+    <p><%= f.label :password %> <%= f.password_field :password, required: true, minlength: 8 %></p>
+  <% end %>
+  <p><%= f.label :role %> <%= f.select :role, User::ROLES %></p>
+  <p><%= f.label :facility_id, "Facility (required for staff)" %>
+    <%= f.collection_select :facility_id, Facility.order(:name), :id, :name, include_blank: true %></p>
+  <%= f.submit "Save account" %>
+<% end %>

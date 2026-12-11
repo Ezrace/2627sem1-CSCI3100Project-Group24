@@ -81,12 +81,14 @@ Rails.application.configure do
   # config.generators.apply_rubocop_autocorrect_after_generate!
 
   if ENV["CODESPACE_NAME"].present?
-    config.hosts << "#{ENV['CODESPACE_NAME']}-3000.#{ENV.fetch('GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN', 'app.github.dev')}"
+    forwarding_domain = ENV.fetch(
+      "GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN",
+      "app.github.dev"
+    )
+    config.hosts << "#{ENV.fetch('CODESPACE_NAME')}-3000.#{forwarding_domain}"
 
-    # Temporary workaround for Codespaces origin mismatch.
-    # Keep CSRF authenticity token validation enabled.
-    if ENV["ALLOW_CODESPACE_ORIGIN_MISMATCH"] == "1"
-      config.action_controller.forgery_protection_origin_check = false
-    end
+    # The Codespaces proxy can present localhost as the form's origin.
+    # Rails still requires a valid authenticity token for form submissions.
+    config.action_controller.forgery_protection_origin_check = false
   end
 end

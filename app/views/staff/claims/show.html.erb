@@ -47,8 +47,8 @@
 <% if @claim.pending? %>
   <%= form_with url: staff_claim_path(@claim), method: :patch, local: true do |form| %>
     <div>
-      <%= form.submit "Approve", name: "claim_action", value: "approve", class: "button" %>
-      <%= form.submit "Reject", name: "claim_action", value: "reject", class: "button" %>
+      <%= form.button "Approve", name: "claim_action", value: "approve", class: "button" %>
+      <%= form.button "Reject", name: "claim_action", value: "reject", class: "button" %>
     </div>
   <% end %>
 <% elsif @claim.approved? && !@claim.collection_record %>

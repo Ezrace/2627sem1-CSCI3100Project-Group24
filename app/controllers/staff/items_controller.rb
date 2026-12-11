@@ -94,18 +94,11 @@ class Staff::ItemsController < ApplicationController
   end
 
   def destroy
-    title = @item.title
-    @item.destroy!
-
-    AuditLog.create!(
-      user: current_user,
-      item_id: @item.id,
-      action: "item_destroyed",
-      details: "Item \"#{title}\" deleted by #{current_user.name}"
-    )
-
-    redirect_to staff_items_path,
-                notice: "Item \"#{title}\" was removed."
+    if @item.destroy
+      redirect_to staff_items_path, notice: "Item removed.", status: :see_other
+    else
+      redirect_to staff_item_path(@item), alert: @item.errors.full_messages.to_sentence
+    end
   end
 
   private
@@ -115,6 +108,6 @@ class Staff::ItemsController < ApplicationController
   end
 
   def item_params
-    params.require(:item).permit(:title, :description, :category, :found_at, :found_location, :distinguishing_features, :facility_id)
+    params.require(:item).permit(:title, :description, :category, :found_at, :found_location, :distinguishing_features)
   end
 end
