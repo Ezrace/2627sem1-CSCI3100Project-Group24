@@ -10,6 +10,10 @@ class Claim < ApplicationRecord
 
   attribute :status, :string, default: "pending"
 
+  scope :pending, -> { where(status: "pending") }
+  scope :approved, -> { where(status: "approved") }
+  scope :rejected, -> { where(status: "rejected") }
+
   validates :contact_details, presence: true
   validates :evidence, presence: true
 

@@ -1,6 +1,6 @@
 class ClaimsController < ApplicationController
   before_action :require_claimant
-  before_action :set_item, only: [:new, :create]
+  before_action :set_item, only: [ :new, :create ]
   before_action :prevent_caching
 
   def index
@@ -12,7 +12,7 @@ class ClaimsController < ApplicationController
   def show
     @claim = current_user.claims.find_by(id: params[:id])
 
-    return head :not_found unless @claim
+    head :not_found unless @claim
   end
 
   def new

@@ -1,0 +1,59 @@
+<h1>Manage Facilities</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Location</th>
+      <th>Items</th>
+      <th>Staff</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @facilities.each do |facility| %>
+      <tr>
+        <td><%= facility.name %></td>
+        <td><%= facility.location %></td>
+        <td><%= facility.items.count %></td>
+        <td><%= facility.users.staff.count %></td>
+        <td class="actions-cell">
+          <%= link_to "Edit", edit_admin_facility_path(facility), class: "btn btn-edit" %>
+          <%= button_to "Delete", admin_facility_path(facility),
+                        method: :delete,
+                        class: "btn btn-delete",
+                        data: { turbo_confirm: "Are you sure you want to delete this facility?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<h2>Add New Facility</h2>
+
+<%= form_with model: [:admin, @facility], local: true do |form| %>
+  <% if @facility.errors.any? %>
+    <div class="alert">
+      <h2><%= pluralize(@facility.errors.count, "error") %> prohibited this facility from being saved:</h2>
+      <ul>
+        <% @facility.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, "Facility Name" %>
+    <%= form.text_field :name, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :location, "Location" %>
+    <%= form.text_field :location, required: true %>
+  </div>
+
+  <div>
+    <%= form.submit "Create Facility", class: "button" %>
+  </div>
+<% end %>

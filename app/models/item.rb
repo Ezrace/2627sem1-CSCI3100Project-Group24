@@ -12,6 +12,10 @@ class Item < ApplicationRecord
 
   attribute :status, :string, default: "available"
 
+  scope :collected, -> { where(status: "collected") }
+  scope :available_items, -> { where(status: "available") }
+  scope :claim_pending_items, -> { where(status: "claim_pending") }
+
   validates :title, presence: true
   validates :description, presence: true
   validates :category, presence: true

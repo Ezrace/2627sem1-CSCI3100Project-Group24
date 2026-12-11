@@ -1,0 +1,59 @@
+<h1>My Dashboard</h1>
+
+<h2>My Claims</h2>
+
+<% if @my_claims.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Status</th>
+        <th>Submitted</th>
+        <th>Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @my_claims.each do |claim| %>
+        <tr>
+          <td><%= claim.item.title %></td>
+          <td><span class="status-<%= claim.status %>"><%= claim.status.humanize %></span></td>
+          <td><%= claim.created_at.strftime("%d %b %Y, %H:%M") %></td>
+          <td><%= link_to "View", claim_path(claim) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>You haven't submitted any claims yet.</p>
+<% end %>
+
+<h2>Recently Found Items</h2>
+
+<% if @available_items.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Category</th>
+        <th>Facility</th>
+        <th>Found At</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @available_items.each do |item| %>
+        <tr>
+          <td><%= item.title %></td>
+          <td><%= item.category %></td>
+          <td><%= item.facility.name %></td>
+          <td><%= item.found_at.strftime("%d %b %Y") %></td>
+          <td>
+            <%= link_to "View details", item_path(item) %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No items currently available.</p>
+<% end %>

@@ -34,9 +34,9 @@ class Staff::ClaimsController < ApplicationController
       item = @claim.item.lock!
 
       if params[:claim_action] == "approve"
-        unless item.available?
+        unless item.claim_pending?
           redirect_to staff_claims_path,
-                      alert: "Item is no longer available for claiming."
+                      alert: "Item is not pending a claim decision."
           return
         end
 
@@ -57,7 +57,7 @@ class Staff::ClaimsController < ApplicationController
         )
 
         redirect_to staff_claims_path,
-                    notice: "Claim approved. Item status changed to 'Claim Pending'."
+                    notice: "Claim approved. Item status is 'Claim Pending'."
       elsif params[:claim_action] == "reject"
         unless @claim.pending?
           redirect_to staff_claims_path,

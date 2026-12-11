@@ -74,6 +74,14 @@
             <%= link_to "Review Claims", staff_claims_path %>
           <% end %>
 
+          <% if current_user.admin? %>
+            |
+            <%= link_to "Admin Dashboard", admin_root_path %>
+            <%= link_to "Manage Users", admin_users_path %>
+            <%= link_to "Manage Facilities", admin_facilities_path %>
+            <%= link_to "Audit Logs", admin_audit_logs_path %>
+          <% end %>
+
           <%= button_to "Logout",
                         logout_path,
                         method: :delete %>

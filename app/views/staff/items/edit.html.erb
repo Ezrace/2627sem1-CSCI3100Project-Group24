@@ -27,7 +27,22 @@
 
   <div>
     <%= form.label :category, "Category" %>
-    <%= form.text_field :category, required: true, value: @item.category %>
+    <%= form.select :category,
+        options_for_select(
+          [
+            ["Electronics", "Electronics"],
+            ["Documents", "Documents"],
+            ["Clothing", "Clothing"],
+            ["Accessories", "Accessories"],
+            ["Books", "Books"],
+            ["Sports Equipment", "Sports Equipment"],
+            ["Personal Items", "Personal Items"],
+            ["Other", "Other"]
+          ],
+          @item.category
+        ),
+        include_blank: "Select a category",
+        required: true %>
   </div>
 
   <div>

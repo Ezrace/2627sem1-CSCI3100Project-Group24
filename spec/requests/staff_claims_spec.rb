@@ -70,23 +70,27 @@ RSpec.describe "Staff Claims", type: :request do
   end
 
   let!(:pending_claim) do
-    Claim.create!(
+    claim = Claim.create!(
       item: item_at_library,
       user: claimant_user,
       contact_details: "John Doe, john@example.com, +123456789",
       evidence: "I lost this book last Tuesday. It has my name written inside.",
       status: "pending"
     )
+    item_at_library.update!(status: "claim_pending")
+    claim
   end
 
   let!(:pending_claim_sports) do
-    Claim.create!(
+    claim = Claim.create!(
       item: item_at_sports_centre,
       user: claimant_user,
       contact_details: "Jane Smith, jane@example.com, +987654321",
       evidence: "I left my racket on court 3.",
       status: "pending"
     )
+    item_at_sports_centre.update!(status: "claim_pending")
+    claim
   end
 
   def sign_in(user)

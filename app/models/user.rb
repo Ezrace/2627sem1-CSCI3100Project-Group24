@@ -10,6 +10,10 @@ class User < ApplicationRecord
 
   attribute :role, :string, default: "claimant"
 
+  scope :staff, -> { where(role: "staff") }
+  scope :admins, -> { where(role: "admin") }
+  scope :claimants, -> { where(role: "claimant") }
+
   before_validation :normalize_email
 
   validates :name, presence: true
